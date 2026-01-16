@@ -2,15 +2,9 @@
 using SwagLab_Automation.Base;
 using SwagLab_Automation.Pages;
 using SwagLab_Automation.Utilities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SwagLab_Automation.Tests
 {
-
     [TestClass]
     public class ProductTests : BaseTest
     {
@@ -20,9 +14,45 @@ namespace SwagLab_Automation.Tests
             new LoginPage(driver).Login(
                 ConfigReader.GetTestData("ValidUser", "Username"),
                 ConfigReader.GetTestData("ValidUser", "Password"));
-
             new ProductsPage(driver).AddProductToCart();
             Assert.IsTrue(driver.Url.Contains("cart"));
+        }
+
+        [TestMethod]
+        public void Add_Multiple_Products_To_Cart()
+        {
+            new LoginPage(driver).Login(
+                ConfigReader.GetTestData("ValidUser", "Username"),
+                ConfigReader.GetTestData("ValidUser", "Password"));
+            var productsPage = new ProductsPage(driver);
+            productsPage.AddProductToCart();
+            productsPage.AddAnotherProductToCart();
+            productsPage.GoToCart();
+            Assert.IsTrue(productsPage.GetCartItemCount() >= 2);
+        }
+
+        [TestMethod]
+        public void Remove_Product_From_Cart()
+        {
+            new LoginPage(driver).Login(
+                ConfigReader.GetTestData("ValidUser", "Username"),
+                ConfigReader.GetTestData("ValidUser", "Password"));
+            var productsPage = new ProductsPage(driver);
+            productsPage.AddProductToCart();
+            productsPage.GoToCart();
+            productsPage.RemoveProductFromCart();
+            Assert.IsTrue(productsPage.GetCartItemCount() == 0);
+        }
+
+        [TestMethod]
+        public void View_Product_Details()
+        {
+            new LoginPage(driver).Login(
+                ConfigReader.GetTestData("ValidUser", "Username"),
+                ConfigReader.GetTestData("ValidUser", "Password"));
+            var productsPage = new ProductsPage(driver);
+            productsPage.ViewProductDetails();
+            Assert.IsTrue(driver.Url.Contains("inventory-item"));
         }
     }
 }

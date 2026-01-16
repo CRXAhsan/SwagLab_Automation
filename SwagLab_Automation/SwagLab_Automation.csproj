@@ -190,6 +190,7 @@
     <Compile Include="Pages\CheckoutPage.cs" />
     <Compile Include="Pages\LoginPage.cs" />
     <Compile Include="Pages\ProductsPage.cs" />
+    <Compile Include="Tests\CartTests.cs" />
     <Compile Include="Tests\CheckoutTests.cs" />
     <Compile Include="Tests\LoginTests.cs" />
     <Compile Include="Tests\ProductTests.cs" />
